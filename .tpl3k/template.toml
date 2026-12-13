@@ -1,0 +1,28 @@
+[template]
+name = "python"
+
+[questions.project_name]
+type = "string"
+help = "Project name: lowercase letters, digits and dashes"
+validate = "^[a-z][a-z0-9-]+$"
+default = "my-app"
+
+[questions.python_version]
+type = "choice"
+help = "Lowest Python version supported"
+choices = ["3.11", "3.12", "3.13"]
+default = "3.12"
+
+[questions.use_click]
+type = "bool"
+help = "Add a command line interface with Click"
+default = false
+
+[computed]
+package_name = "{{ project_name | replace('-', '_') }}"
+
+[files."src/{{ package_name }}/cli.py"]
+when = "{{ use_click }}"
+
+[files."README.md"]
+strategy = "create-only"
