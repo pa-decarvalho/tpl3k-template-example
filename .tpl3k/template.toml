@@ -10,7 +10,7 @@ default = "my-app"
 [questions.python_version]
 type = "choice"
 help = "Lowest Python version supported"
-choices = ["3.11", "3.12", "3.13"]
+choices = ["3.12", "3.13", "3.14"]
 default = "3.12"
 
 [questions.use_click]
