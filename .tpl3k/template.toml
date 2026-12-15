@@ -1,5 +1,8 @@
 [template]
 name = "python"
+min_tool_version = "0.7" # append, deep-merge
+
+# One question of each type. Each has a default: none is asked unless you remove it.
 
 [questions.project_name]
 type = "string"
@@ -18,11 +21,51 @@ type = "bool"
 help = "Add a command line interface with Click"
 default = false
 
+[questions.line_length]
+type = "int"
+help = "Longest line Ruff accepts"
+default = 100
+
+[questions.ruff_rules]
+type = "multichoice"
+help = "Ruff rule sets"
+choices = ["E", "F", "I", "B", "UP"]
+default = ["E", "F"]
+
+[questions.keywords]
+type = "list"
+help = "Keywords of the package"
+default = []
+
+# Never asked: given in the project's manifest, as [layers.answers.urls].
+[questions.urls]
+type = "table"
+help = "Links of the package: a name, a URL"
+default = {}
+
+# Never asked: worked out from the answers.
 [computed]
 package_name = "{{ project_name | replace('-', '_') }}"
+
+# Read by the project's next templates, as layers.<this layer's name>.package_name.
+[exports]
+package_name = "{{ package_name }}"
+python_version = "{{ python_version }}"
+
+# The rules per file; its path as in files/, without .j2. No rule: "merge".
 
 [files."src/{{ package_name }}/cli.py"]
 when = "{{ use_click }}"
 
 [files."README.md"]
 strategy = "create-only"
+
+[files.".editorconfig"]
+strategy = "overwrite"
+
+[files.".gitignore"]
+strategy = "append"
+
+[files."pyproject.toml"]
+strategy = "deep-merge"
+lists = "union"
