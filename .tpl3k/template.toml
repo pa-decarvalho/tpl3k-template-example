@@ -39,7 +39,7 @@ default = []
 
 [questions.services]
 type = "list"
-help = "Services: one folder each, in services/"
+help = "Services, one folder each in services/: lowercase letters, digits and dashes"
 default = []
 
 [questions.environments]
@@ -74,7 +74,7 @@ python_version = "{{ python_version }}"
 when = "{{ use_click }}"
 
 # A loop with a filter: not in the name, as Windows forbids | there.
-[files."tests/test_{{ service }}.py"]
+[files."services/{{ service }}/README.md"]
 for = "service in services | reject('eq', 'legacy')"
 
 [files."README.md"]

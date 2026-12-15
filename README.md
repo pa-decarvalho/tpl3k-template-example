@@ -20,7 +20,7 @@ tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 | A variable in a file's name | `template/tests/test_{{ package_name }}.py.j2` |
 | One folder per item of a list | `template/services/{% for service in services %}{{ service }}{% endfor %}/` |
 | One file per item | `template/deploy/{% for environment in environments %}{{ environment }}.yaml{% endfor %}.j2` |
-| One file per item, with a filter | `for`: `test_{{ service }}.py` |
+| One file per item, with a filter | `for`: `services/{{ service }}/README.md`, not for `legacy` |
 | A folder generated on a condition, in its name | `template/{% if use_docs %}docs{% endif %}/` |
 | A file generated on a condition | `when`: `cli.py`, with `use_click` |
 | Conditions, loops and a macro in a file | `template/pyproject.toml.j2` |
