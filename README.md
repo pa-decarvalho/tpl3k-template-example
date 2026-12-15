@@ -8,7 +8,7 @@ tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 ```
 
 `.tpl3k/template.toml` holds the questions, computed values and file rules;
-`files/` is what is generated.
+`template/` is what is generated.
 
 | Feature | Where |
 | --- | --- |
@@ -16,15 +16,19 @@ tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 | A value worked out from the answers | `[computed]`: `package_name` |
 | Values for the project's next templates | `[exports]` |
 | Oldest tpl3k accepted | `min_tool_version` |
-| A variable in a folder's name | `files/src/{{ package_name }}/` |
-| A variable in a file's name | `files/tests/test_{{ package_name }}.py.j2` |
+| A variable in a folder's name | `template/src/{{ package_name }}/` |
+| A variable in a file's name | `template/tests/test_{{ package_name }}.py.j2` |
+| One folder per item of a list | `template/services/{% for service in services %}{{ service }}{% endfor %}/` |
+| One file per item | `template/deploy/{% for environment in environments %}{{ environment }}.yaml{% endfor %}.j2` |
+| One file per item, with a filter | `for`: `test_{{ service }}.py` |
+| A folder generated on a condition, in its name | `template/{% if use_docs %}docs{% endif %}/` |
 | A file generated on a condition | `when`: `cli.py`, with `use_click` |
-| Conditions, loops and a macro in a file | `files/pyproject.toml.j2` |
+| Conditions, loops and a macro in a file | `template/pyproject.toml.j2` |
 | Rendered (`.j2`, [MiniJinja](https://github.com/mitsuhiko/minijinja)) or copied as is | `ci.yml` keeps its `${{ ... }}` |
-| The executable bit | `files/scripts/run.sh.j2` |
+| The executable bit | `template/scripts/run.sh.j2` |
 | `merge`, the default strategy | `ci.yml`, `src/`, `tests/`, `run.sh` |
 | `create-only`: written once | `README.md` |
-| `overwrite`: always the template's | `files/scripts/check.sh` |
+| `overwrite`: always the template's | `template/scripts/check.sh` |
 | `append`: a block in a file others write too | `.gitignore` |
 | `deep-merge`: tables merged with other templates' | `pyproject.toml`, with `lists = "union"` |
 
@@ -35,7 +39,7 @@ first (`README.md` is written only once), run `tpl3k init` alone, add this to
 ```toml
 [[layers]]
 src = "https://github.com/pa-decarvalho/tpl3k-template-example"
-version = "^2.1"
+version = "^2.2"
 
 [layers.answers]
 project_name = "web-shop"
@@ -43,11 +47,16 @@ use_click = true
 line_length = 88
 ruff_rules = ["E", "F", "I"]
 keywords = ["shop", "web"]
+services = ["api", "legacy"]
+environments = ["dev", "prod"]
+use_docs = true
 urls = { Homepage = "https://example.com" }
 ```
 
 Several templates in one project:
 [Several templates](https://github.com/pa-decarvalho/tpl3k/blob/main/docs/several-templates.md).
+
+It needs tpl3k 0.8 or later; `v2.1.0` is the last release for 0.7.
 
 Releases are Git tags `vX.Y.Z`: a project's `version = "^2"` follows them,
 `tpl3k outdated` and `tpl3k upgrade` move it.

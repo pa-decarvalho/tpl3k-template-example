@@ -1,0 +1,8 @@
+import runpy
+import unittest
+
+
+class TestService(unittest.TestCase):
+    def test_name(self) -> None:
+        names = runpy.run_path("services/{{ service }}/main.py")
+        self.assertEqual(names["NAME"], "{{ service }}")
