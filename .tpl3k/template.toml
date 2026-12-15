@@ -23,14 +23,14 @@ default = false
 
 [questions.line_length]
 type = "int"
-help = "Longest line Ruff accepts"
+help = "Longest line Ruff accepts, from 1 to 65535"
 default = 100
 
 [questions.ruff_rules]
 type = "multichoice"
-help = "Ruff rule sets"
+help = "Ruff rule sets; none: Ruff's own choice"
 choices = ["E", "F", "I", "B", "UP"]
-default = ["E", "F"]
+default = []
 
 [questions.keywords]
 type = "list"
@@ -47,7 +47,8 @@ default = {}
 [computed]
 package_name = "{{ project_name | replace('-', '_') }}"
 
-# Read by the project's next templates, as layers.<this layer's name>.package_name.
+# Read by the project's next templates: layers["tpl3k-template-example"].package_name, or
+# layers.python.package_name when the project names this layer "python".
 [exports]
 package_name = "{{ package_name }}"
 python_version = "{{ python_version }}"
@@ -60,7 +61,7 @@ when = "{{ use_click }}"
 [files."README.md"]
 strategy = "create-only"
 
-[files.".editorconfig"]
+[files."scripts/check.sh"]
 strategy = "overwrite"
 
 [files.".gitignore"]

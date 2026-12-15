@@ -1,8 +1,13 @@
+{%- macro quoted(text) -%}
+"{{ text | replace('\\', '\\\\') | replace('"', '\\"') }}"
+{%- endmacro -%}
 [project]
 name = "{{ project_name }}"
 version = "0.1.0"
 requires-python = ">={{ python_version }},<4"
-keywords = [{% for keyword in keywords %}"{{ keyword }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+{%- if keywords %}
+keywords = [{% for keyword in keywords %}{{ quoted(keyword) }}{% if not loop.last %}, {% endif %}{% endfor %}]
+{%- endif %}
 dependencies = [
 {%- if use_click %}
     "click>=8",
@@ -12,7 +17,7 @@ dependencies = [
 
 [project.urls]
 {%- for name, url in urls | items %}
-"{{ name }}" = "{{ url }}"
+{{ quoted(name) }} = {{ quoted(url) }}
 {%- endfor %}
 {%- endif %}
 
@@ -21,5 +26,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.ruff]
-lint.select = [{% for rule in ruff_rules %}"{{ rule }}"{% if not loop.last %}, {% endif %}{% endfor %}]
 line-length = {{ line_length }}
+{%- if ruff_rules %}
+
+[tool.ruff.lint]
+select = [{% for rule in ruff_rules %}"{{ rule }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+{%- endif %}

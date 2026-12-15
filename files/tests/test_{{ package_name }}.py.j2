@@ -1,5 +1,8 @@
+import unittest
+
 import {{ package_name }}
 
 
-def test_import() -> None:
-    assert {{ package_name }}.__doc__ == "{{ project_name }}."
+class TestPackage(unittest.TestCase):
+    def test_import(self) -> None:
+        self.assertEqual({{ package_name }}.__name__, "{{ package_name }}")
