@@ -1,12 +1,12 @@
-{%- macro quoted(text) -%}
-"{{ text | replace('\\', '\\\\') | replace('"', '\\"') }}"
+{%- macro pair(name, value) -%}
+{{ name | tojson }} = {{ value | tojson }}
 {%- endmacro -%}
 [project]
 name = "{{ project_name }}"
 version = "0.1.0"
 requires-python = ">={{ python_version }},<4"
 {%- if keywords %}
-keywords = [{% for keyword in keywords %}{{ quoted(keyword) }}{% if not loop.last %}, {% endif %}{% endfor %}]
+keywords = {{ keywords | tojson }}
 {%- endif %}
 dependencies = [
 {%- if use_click %}
@@ -17,7 +17,7 @@ dependencies = [
 
 [project.urls]
 {%- for name, url in urls | items %}
-{{ quoted(name) }} = {{ quoted(url) }}
+{{ pair(name, url) }}
 {%- endfor %}
 {%- endif %}
 
@@ -30,5 +30,5 @@ line-length = {{ line_length }}
 {%- if ruff_rules %}
 
 [tool.ruff.lint]
-select = [{% for rule in ruff_rules %}"{{ rule }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+select = {{ ruff_rules | tojson }}
 {%- endif %}
