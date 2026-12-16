@@ -7,15 +7,18 @@ a small Python project that uses every feature a single template has.
 tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 ```
 
-`.tpl3k/template.toml` holds the questions, computed values and file rules;
+`.tpl3k/template.toml` holds the questions, computed values and file rules,
+with `.tpl3k/template.d/` for the services and the refused answers;
 `template/` is what is generated.
 
 | Feature | Where |
 | --- | --- |
 | A question of each type: `string` (with `validate`), `choice`, `bool`, `int`, `multichoice`, `list`, `table` | `[questions]` |
 | A value worked out from the answers | `[computed]`: `package_name` |
+| Answers that do not go together | `[[checks]]`, in `template.d/checks.toml`: a project named `click` that uses Click |
 | Values for the project's next templates | `[exports]` |
 | Oldest tpl3k accepted | `min_tool_version` |
+| The manifest in several files | `.tpl3k/template.d/` |
 | A variable in a folder's name | `template/src/{{ package_name }}/` |
 | A variable in a file's name | `template/tests/test_{{ package_name }}.py.j2` |
 | One folder per item of a list | `template/services/{% for service in services %}{{ service }}{% endfor %}/` |
@@ -24,22 +27,24 @@ tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 | A folder generated on a condition, in its name | `template/{% if use_docs %}docs{% endif %}/` |
 | A file generated on a condition | `when`: `cli.py`, with `use_click` |
 | Conditions, loops and a macro in a file | `template/pyproject.toml.j2` |
+| A list or a text with its quotes: `tojson` | `keywords`, `ruff_rules` and `urls` in `pyproject.toml.j2` |
 | Rendered (`.j2`, [MiniJinja](https://github.com/mitsuhiko/minijinja)) or copied as is | `ci.yml` keeps its `${{ ... }}` |
 | The executable bit | `template/scripts/run.sh.j2` |
 | `merge`, the default strategy | `ci.yml`, `src/`, `tests/`, `run.sh` |
+| A rule for several files, with an exception | `[files."scripts/*"]`, then `scripts/run.sh` |
 | `create-only`: written once | `README.md` |
 | `overwrite`: always the template's | `template/scripts/check.sh` |
 | `append`: a block in a file others write too | `.gitignore` |
 | `deep-merge`: tables merged with other templates' | `pyproject.toml`, with `lists = "union"` |
 
 Every question has a default, so the `init` above asks nothing. To choose
-first (`README.md` is written only once), run `tpl3k init` alone, add this to
-`.tpl3k/project.toml`, then `tpl3k sync`:
+first (`README.md` is written only once), add `--no-sync` to it, set the
+answers in `.tpl3k/project.toml`, then `tpl3k sync`. For example, the whole file:
 
 ```toml
 [[layers]]
 src = "https://github.com/pa-decarvalho/tpl3k-template-example"
-version = "^2.2"
+version = "^2.3"
 
 [layers.answers]
 project_name = "web-shop"
@@ -56,7 +61,8 @@ urls = { Homepage = "https://example.com" }
 Several templates in one project:
 [Several templates](https://github.com/pa-decarvalho/tpl3k/blob/main/docs/several-templates.md).
 
-It needs tpl3k 0.8 or later; `v2.1.0` is the last release for 0.7.
+It needs tpl3k 0.10 or later; `v2.2.0` is the last release for 0.8 and 0.9,
+`v2.1.0` for 0.7.
 
 Releases are Git tags `vX.Y.Z`: a project's `version = "^2"` follows them,
 `tpl3k outdated` and `tpl3k upgrade` move it.

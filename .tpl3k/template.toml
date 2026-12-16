@@ -1,8 +1,8 @@
 [template]
 name = "python"
-min_tool_version = "0.8" # the template/ folder, loops in names
+min_tool_version = "0.10" # template.d/, [[checks]], globs, tojson
 
-# One question of each type. Each has a default: none is asked unless you remove it.
+# One question of each type, with those of template.d/. Each has a default: none is asked unless you remove it.
 
 [questions.project_name]
 type = "string"
@@ -37,16 +37,6 @@ type = "list"
 help = "Keywords of the package"
 default = []
 
-[questions.services]
-type = "list"
-help = "Services, one folder each in services/: lowercase letters, digits and dashes"
-default = []
-
-[questions.environments]
-type = "list"
-help = "Environments: one file each, in deploy/"
-default = []
-
 [questions.use_docs]
 type = "bool"
 help = "Add a docs/ folder"
@@ -73,15 +63,15 @@ python_version = "{{ python_version }}"
 [files."src/{{ package_name }}/cli.py"]
 when = "{{ use_click }}"
 
-# A loop with a filter: not in the name, as Windows forbids | there.
-[files."services/{{ service }}/README.md"]
-for = "service in services | reject('eq', 'legacy')"
-
 [files."README.md"]
 strategy = "create-only"
 
-[files."scripts/check.sh"]
+# A glob, on the generated paths, then its exception: the last rule that matches wins.
+[files."scripts/*"]
 strategy = "overwrite"
+
+[files."scripts/run.sh"]
+strategy = "merge"
 
 [files.".gitignore"]
 strategy = "append"
