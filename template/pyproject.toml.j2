@@ -1,5 +1,5 @@
 {%- macro pair(name, value) -%}
-{{ name | tojson }} = {{ value | tojson }}
+{{ name | tojson }} = {{ value | string | tojson }}
 {%- endmacro -%}
 [project]
 name = "{{ project_name }}"

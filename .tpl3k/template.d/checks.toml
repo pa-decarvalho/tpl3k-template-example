@@ -1,0 +1,7 @@
+# Here and not in template.toml: a tpl3k older than 0.10 does not know [[checks]], and would say
+# so instead of the version it needs. It does not read this folder.
+
+# Answers that do not go together: refused, with this message.
+[[checks]]
+when = "{{ use_click and package_name == 'click' }}"
+error = "project_name = \"{{ project_name }}\" hides the library that use_click adds: change one"

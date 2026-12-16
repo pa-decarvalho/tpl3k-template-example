@@ -8,17 +8,17 @@ tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 ```
 
 `.tpl3k/template.toml` holds the questions, computed values and file rules,
-with `.tpl3k/template.d/` for those about the services;
+with `.tpl3k/template.d/` for the services and the refused answers;
 `template/` is what is generated.
 
 | Feature | Where |
 | --- | --- |
 | A question of each type: `string` (with `validate`), `choice`, `bool`, `int`, `multichoice`, `list`, `table` | `[questions]` |
 | A value worked out from the answers | `[computed]`: `package_name` |
-| Answers that do not go together | `[[checks]]`: a project named `click` that uses Click |
+| Answers that do not go together | `[[checks]]`, in `template.d/checks.toml`: a project named `click` that uses Click |
 | Values for the project's next templates | `[exports]` |
 | Oldest tpl3k accepted | `min_tool_version` |
-| The manifest in several files | `.tpl3k/template.d/services.toml` |
+| The manifest in several files | `.tpl3k/template.d/` |
 | A variable in a folder's name | `template/src/{{ package_name }}/` |
 | A variable in a file's name | `template/tests/test_{{ package_name }}.py.j2` |
 | One folder per item of a list | `template/services/{% for service in services %}{{ service }}{% endfor %}/` |
@@ -39,7 +39,7 @@ with `.tpl3k/template.d/` for those about the services;
 
 Every question has a default, so the `init` above asks nothing. To choose
 first (`README.md` is written only once), add `--no-sync` to it, set the
-answers in `.tpl3k/project.toml`, then `tpl3k sync`:
+answers in `.tpl3k/project.toml`, then `tpl3k sync`. For example, the whole file:
 
 ```toml
 [[layers]]
