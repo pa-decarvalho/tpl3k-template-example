@@ -15,6 +15,7 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 | --- | --- |
 | A question of each type: `string` (with `validate`), `choice`, `bool`, `int`, `multichoice`, `list`, `table` | `[questions]` |
 | Values never asked: a plain one, one worked out from the answers | `[variables]`: `build_requires`, `package_name` |
+| A question asked only on a condition | `when`: `docs_title`, with `use_docs` |
 | Answers that do not go together | `[[checks]]`, in `template.d/checks.toml`: a project named `click` that uses Click |
 | Values for the project's next templates | `[exports]` |
 | Oldest tpl3k accepted | `min_tool_version` |
