@@ -1,6 +1,6 @@
 [template]
 name = "python"
-min_tool_version = "0.10" # template.d/, [[checks]], globs, tojson
+min_tool_version = "0.11" # [variables], a question's when
 
 # One question of each type, with those of template.d/. Each has a default: none is asked unless you remove it.
 
@@ -42,14 +42,22 @@ type = "bool"
 help = "Add a docs/ folder"
 default = false
 
+# Asked only with docs/: else not asked, its default is used.
+[questions.docs_title]
+type = "string"
+help = "Title of the documentation"
+when = "{{ use_docs }}"
+default = "Documentation"
+
 # Never asked: given in the project's manifest, as [layers.answers.urls].
 [questions.urls]
 type = "table"
 help = "Links of the package: a name, a URL"
 default = {}
 
-# Never asked: worked out from the answers.
-[computed]
+# Never asked: a plain value, or a text worked out from the answers.
+[variables]
+build_requires = ["hatchling"]
 package_name = "{{ project_name | replace('-', '_') }}"
 
 # Read by the project's next templates: layers["tpl3k-template-example"].package_name, or
