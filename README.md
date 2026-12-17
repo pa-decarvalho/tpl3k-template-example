@@ -4,8 +4,12 @@ An example template for [tpl3k](https://github.com/pa-decarvalho/templator3000):
 a small Python project that uses every feature a single template has.
 
 ```sh
-tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
+tpl3k --trust init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 ```
+
+`--trust`: it runs a command after the first sync, `git init`, and one at an
+upgrade (its `[[migrations]]` and `[[hooks]]`). Without it, tpl3k shows them
+and writes nothing.
 
 `.tpl3k/template.toml` holds the questions, variables and file rules,
 with `.tpl3k/template.d/` for the services and the refused answers;
