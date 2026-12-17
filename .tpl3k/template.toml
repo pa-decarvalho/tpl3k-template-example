@@ -1,6 +1,12 @@
 [template]
 name = "python"
-min_tool_version = "0.11" # [variables], a question's when
+min_tool_version = "0.12" # migrations, hooks, messages
+# Printed at the end of the sync: after the first one, after an upgrade.
+message_after_generate = """
+{{ project_name }} is ready: `uv sync`, then `scripts/start.sh`.
+{% if use_docs %}The docs are in docs/.{% endif %}
+"""
+message_after_upgrade = "See what changed: https://github.com/pa-decarvalho/tpl3k-template-example/releases"
 
 # One question of each type, with those of template.d/. Each has a default: none is asked unless you remove it.
 
@@ -78,7 +84,7 @@ strategy = "create-only"
 [files."scripts/*"]
 strategy = "overwrite"
 
-[files."scripts/run.sh"]
+[files."scripts/start.sh"]
 strategy = "merge"
 
 [files.".gitignore"]
@@ -87,3 +93,16 @@ strategy = "append"
 [files."pyproject.toml"]
 strategy = "deep-merge"
 lists = "union"
+
+# Commands: they run only when the project trusts this template (--trust, or trusted_sources).
+
+# 2.5.0 renamed scripts/run.sh to scripts/start.sh: moved before the files are written, the
+# project's changes to it stay. -k: nothing to do outside Git, or once moved.
+[[migrations]]
+version = "2.5.0"
+before = ["git mv -k scripts/run.sh scripts/start.sh"]
+
+# After the first sync only.
+[[hooks]]
+command = "git init -q"
+on = "generate"

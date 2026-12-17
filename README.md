@@ -19,6 +19,9 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 | Answers that do not go together | `[[checks]]`, in `template.d/checks.toml`: a project named `click` that uses Click |
 | Values for the project's next templates | `[exports]` |
 | Oldest tpl3k accepted | `min_tool_version` |
+| Messages after the first sync and after an upgrade | `message_after_generate`, `message_after_upgrade` |
+| Commands between two releases: a file renamed in 2.5.0 | `[[migrations]]`: `scripts/run.sh` to `scripts/start.sh` |
+| A command after the first sync | `[[hooks]]`: `git init`, `on = "generate"` |
 | The manifest in several files | `.tpl3k/template.d/` |
 | A variable in a folder's name | `template/src/{{ package_name }}/` |
 | A variable in a file's name | `template/tests/test_{{ package_name }}.py.j2` |
@@ -30,9 +33,9 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 | Conditions, loops and a macro in a file | `template/pyproject.toml.j2` |
 | A list or a text with its quotes: `tojson` | `keywords`, `ruff_rules` and `urls` in `pyproject.toml.j2` |
 | Rendered (`.j2`, [MiniJinja](https://github.com/mitsuhiko/minijinja)) or copied as is | `ci.yml` keeps its `${{ ... }}` |
-| The executable bit | `template/scripts/run.sh.j2` |
-| `merge`, the default strategy | `ci.yml`, `src/`, `tests/`, `run.sh` |
-| A rule for several files, with an exception | `[files."scripts/*"]`, then `scripts/run.sh` |
+| The executable bit | `template/scripts/start.sh.j2` |
+| `merge`, the default strategy | `ci.yml`, `src/`, `tests/`, `start.sh` |
+| A rule for several files, with an exception | `[files."scripts/*"]`, then `scripts/start.sh` |
 | `create-only`: written once | `README.md` |
 | `overwrite`: always the template's | `template/scripts/check.sh` |
 | `append`: a block in a file others write too | `.gitignore` |
