@@ -7,14 +7,14 @@ a small Python project that uses every feature a single template has.
 tpl3k init git+https://github.com/pa-decarvalho/tpl3k-template-example.git
 ```
 
-`.tpl3k/template.toml` holds the questions, computed values and file rules,
+`.tpl3k/template.toml` holds the questions, variables and file rules,
 with `.tpl3k/template.d/` for the services and the refused answers;
 `template/` is what is generated.
 
 | Feature | Where |
 | --- | --- |
 | A question of each type: `string` (with `validate`), `choice`, `bool`, `int`, `multichoice`, `list`, `table` | `[questions]` |
-| A value worked out from the answers | `[computed]`: `package_name` |
+| Values never asked: a plain one, one worked out from the answers | `[variables]`: `build_requires`, `package_name` |
 | Answers that do not go together | `[[checks]]`, in `template.d/checks.toml`: a project named `click` that uses Click |
 | Values for the project's next templates | `[exports]` |
 | Oldest tpl3k accepted | `min_tool_version` |

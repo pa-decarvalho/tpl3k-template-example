@@ -22,7 +22,7 @@ dependencies = [
 {%- endif %}
 
 [build-system]
-requires = ["hatchling"]
+requires = {{ build_requires | tojson }}
 build-backend = "hatchling.build"
 
 [tool.ruff]
