@@ -5,6 +5,9 @@
 name = "{{ project_name }}"
 version = "0.1.0"
 requires-python = ">={{ python_version }},<4"
+{%- if author %}
+authors = [{ name = {{ author | tojson }} }]
+{%- endif %}
 {%- if keywords %}
 keywords = {{ keywords | tojson }}
 {%- endif %}

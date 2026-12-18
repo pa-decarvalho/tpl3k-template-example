@@ -1,6 +1,6 @@
 [template]
 name = "python"
-min_tool_version = "0.13" # includes
+min_tool_version = "0.14" # choice labels, placeholder, multiline
 # Printed at the end of the sync: after the first one, after an upgrade.
 message_after_generate = """
 {{ project_name }} is ready: `uv sync`, then `scripts/start.sh`.
@@ -8,13 +8,27 @@ message_after_generate = """
 """
 message_after_upgrade = "See what changed: https://github.com/pa-decarvalho/tpl3k-template-example/releases"
 
-# One question of each type, with those of template.d/. Each has a default: none is asked unless you remove it.
+# One question of each type, with those of template.d/. Each has a default, filled in when tpl3k asks.
 
 [questions.project_name]
 type = "string"
 help = "Project name: lowercase letters, digits and dashes"
 validate = "^[a-z][a-z0-9-]+$"
 default = "my-app"
+
+# An example in the empty field, not an answer.
+[questions.author]
+type = "string"
+help = "Author of the package; empty: none"
+placeholder = "Jane Doe"
+default = ""
+
+# Written in the editor ($VISUAL, $EDITOR): `e` opens it.
+[questions.description]
+type = "string"
+help = "A few lines for the README; empty: none"
+multiline = true
+default = ""
 
 [questions.python_version]
 type = "choice"
@@ -35,7 +49,14 @@ default = 100
 [questions.ruff_rules]
 type = "multichoice"
 help = "Ruff rule sets; none: Ruff's own choice"
-choices = ["E", "F", "I", "B", "UP"]
+# The prompt shows the labels, the manifest keeps the values.
+choices = [
+  { value = "E", label = "E: pycodestyle errors" },
+  { value = "F", label = "F: Pyflakes" },
+  { value = "I", label = "I: isort" },
+  { value = "B", label = "B: flake8-bugbear" },
+  { value = "UP", label = "UP: pyupgrade" },
+]
 default = []
 
 [questions.keywords]
