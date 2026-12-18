@@ -1,6 +1,6 @@
 [template]
 name = "python"
-min_tool_version = "0.12" # migrations, hooks, messages
+min_tool_version = "0.13" # includes
 # Printed at the end of the sync: after the first one, after an upgrade.
 message_after_generate = """
 {{ project_name }} is ready: `uv sync`, then `scripts/start.sh`.
