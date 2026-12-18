@@ -35,6 +35,8 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 | A folder generated on a condition, in its name | `template/{% if use_docs %}docs{% endif %}/` |
 | A file generated on a condition | `when`: `cli.py`, with `use_click` |
 | Conditions, loops and a macro in a file | `template/pyproject.toml.j2` |
+| A part several files include, never generated itself | `.tpl3k/includes/greeting.j2`, in `__main__.py` and `cli.py` |
+| Macros several files import | `.tpl3k/includes/python.j2`: `docstring`, in `__init__.py` and the services' `main.py` |
 | A list or a text with its quotes: `tojson` | `keywords`, `ruff_rules` and `urls` in `pyproject.toml.j2` |
 | Rendered (`.j2`, [MiniJinja](https://github.com/mitsuhiko/minijinja)) or copied as is | `ci.yml` keeps its `${{ ... }}` |
 | The executable bit | `template/scripts/start.sh.j2` |
@@ -47,7 +49,14 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 
 Every question has a default, so the `init` above asks nothing. To choose
 first (`README.md` is written only once), add `--no-sync` to it, set the
-answers in `.tpl3k/project.toml`, then `tpl3k sync`. For example, the whole file:
+answers in `.tpl3k/project.toml`, then `tpl3k sync`. Or answer on the
+command line, `-a <key>=<value>` or `--answers-file <toml>`:
+
+```sh
+tpl3k --trust init git+https://github.com/pa-decarvalho/tpl3k-template-example.git -a project_name=web-shop -a use_click=true
+```
+
+In the manifest, for example, the whole file:
 
 ```toml
 [[layers]]
@@ -69,7 +78,8 @@ urls = { Homepage = "https://example.com" }
 Several templates in one project:
 [Several templates](https://github.com/pa-decarvalho/tpl3k/blob/main/docs/several-templates.md).
 
-It needs tpl3k 0.10 or later; `v2.2.0` is the last release for 0.8 and 0.9,
+It needs tpl3k 0.13 or later; the last release for an older one: `v2.5.0`
+for 0.12, `v2.4.0` for 0.11, `v2.3.0` for 0.10, `v2.2.0` for 0.8 and 0.9,
 `v2.1.0` for 0.7.
 
 Releases are Git tags `vX.Y.Z`: a project's `version = "^2"` follows them,

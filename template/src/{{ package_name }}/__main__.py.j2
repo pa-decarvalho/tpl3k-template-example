@@ -3,5 +3,5 @@ from {{ package_name }}.cli import main
 
 main()
 {%- else -%}
-print("Hello from {{ project_name }}")
+print("{% include "greeting.j2" %}")
 {%- endif %}
