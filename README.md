@@ -19,6 +19,8 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 | --- | --- |
 | A question of each type: `string` (with `validate`), `choice`, `bool`, `int`, `multichoice`, `list`, `table` | `[questions]` |
 | Values never asked: a plain one, one worked out from the answers | `[variables]`: `build_requires`, `package_name` |
+| A choice shown by its label, its value kept | `ruff_rules`: `{ value = "E", label = "E: pycodestyle errors" }` |
+| An example in the empty field; an answer written in the editor | `placeholder`: `author`; `multiline`: `description` |
 | A question asked only on a condition | `when`: `docs_title`, with `use_docs` |
 | Answers that do not go together | `[[checks]]`, in `template.d/checks.toml`: a project named `click` that uses Click |
 | Values for the project's next templates | `[exports]` |
@@ -47,9 +49,10 @@ with `.tpl3k/template.d/` for the services and the refused answers;
 | `append`: a block in a file others write too | `.gitignore` |
 | `deep-merge`: tables merged with other templates' | `pyproject.toml`, with `lists = "union"` |
 
-Every question has a default, so the `init` above asks nothing. To choose
-first (`README.md` is written only once), add `--no-sync` to it, set the
-answers in `.tpl3k/project.toml`, then `tpl3k sync`. Or answer on the
+The `init` above asks every question, its default filled in: Enter keeps
+it, and only an answer that differs goes to the manifest. To answer in a
+file instead (`README.md` is written only once), add `--no-sync` to it, set
+the answers in `.tpl3k/project.toml`, then `tpl3k sync`. Or answer on the
 command line, `-a <key>=<value>` or `--answers-file <toml>`:
 
 ```sh
@@ -65,6 +68,7 @@ version = "^2.3"
 
 [layers.answers]
 project_name = "web-shop"
+author = "Jane Doe"
 use_click = true
 line_length = 88
 ruff_rules = ["E", "F", "I"]
@@ -78,8 +82,8 @@ urls = { Homepage = "https://example.com" }
 Several templates in one project:
 [Several templates](https://github.com/pa-decarvalho/tpl3k/blob/main/docs/several-templates.md).
 
-It needs tpl3k 0.13 or later; the last release for an older one: `v2.5.0`
-for 0.12, `v2.4.0` for 0.11, `v2.3.0` for 0.10, `v2.2.0` for 0.8 and 0.9,
+It needs tpl3k 0.14 or later (0.15 asks every question); the last release
+for an older one: `v2.6.0` for 0.13, `v2.5.0` for 0.12, `v2.4.0` for 0.11, `v2.3.0` for 0.10, `v2.2.0` for 0.8 and 0.9,
 `v2.1.0` for 0.7.
 
 Releases are Git tags `vX.Y.Z`: a project's `version = "^2"` follows them,
